@@ -10,6 +10,20 @@ What is a React component, and what is JSX? Explain how JSX differs from plain H
 
 **Your answer:**
 
+A **React component** is a function that returns **JSX**, every component is a part of the user interface and handles the rendering. JSX is an extension of javascript that lets you basically write HTML, keep in mind though what is written inside a component is **not** HTML, although it may appear so due to similar syntax it still is JSX.
+
+JSX differs from plain HTML in the way that you have to write your HTML. When writing HTML syntax in a javascript file you cant use regular syntax names, for example in HTML if you wanted `<button class="active">` but in JSX it's `<button className="active">`. In JSX the `className` attribute gets converted into the HTML `class` attribute when rendered.
+
+### Syntax example
+
+```HTML
+<button class="active">English</button>
+```
+
+```jsx
+<button className={isActive ? "active" : ""}>{language}</button>
+```
+
 ---
 
 ## Question 2 — The Build Step and Vite
@@ -42,17 +56,19 @@ The component below has a bug. When the user clicks "Add Cherries," the list nev
 
 ```jsx
 const ShoppingList = () => {
-  const [items, setItems] = useState(['apples', 'bananas']);
+  const [items, setItems] = useState(["apples", "bananas"]);
 
   const addItem = () => {
-    items.push('cherries');
+    items.push("cherries");
     setItems(items);
   };
 
   return (
     <>
       <ul>
-        {items.map((item, i) => <li key={i}>{item}</li>)}
+        {items.map((item, i) => (
+          <li key={i}>{item}</li>
+        ))}
       </ul>
       <button onClick={addItem}>Add Cherries</button>
     </>
