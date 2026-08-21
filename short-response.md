@@ -93,4 +93,29 @@ const ShoppingList = () => {
 
 **Your answer:**
 
----
+The bug identified is that `items.push("cherries")` mutates the array directly instead of creating a new one. Since `push()` changes the original array in place, when `setItems(items)` runs, React is looking at the same array reference it had before. In React's eyes nothing has changed, so it skips the re-render entirely and the frontend doesn't update.
+
+### Fixed Code
+
+```jsx
+const ShoppingList = () => {
+  const [items, setItems] = useState(["apples", "bananas"]);
+
+  const addItem = () => {
+    setItems([...items, "cherries"]);
+  };
+
+  return (
+    <>
+      <ul>
+        {items.map((item, i) => (
+          <li key={i}>{item}</li>
+        ))}
+      </ul>
+      <button onClick={addItem}>Add Cherries</button>
+    </>
+  );
+};
+```
+
+## The reason the original code fails in React is because React checks whether the state has undergone any changes through the comparison of references. It doesn't check if the actual values inside are different, so since `push()` mutates the array instead of replacing it, the reference stays the exact same even though the content within the array did undergo changes.
